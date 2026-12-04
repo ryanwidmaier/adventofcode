@@ -1,5 +1,7 @@
 import math
 from queue import PriorityQueue
+from typing import Any, Generator
+
 from util.timing import Timer
 
 
@@ -432,7 +434,7 @@ def point_in_triangle(point, tri, boundary_counts=False):
     return not (has_neg and has_pos)
 
 
-def grid_walk(grid):
+def grid_walk(grid: list[list[Any]]) -> Generator[tuple[Coord, Any], None, None]:
     for y, row in enumerate(grid):
         for x, d in enumerate(row):
             yield Coord(x, y), d
