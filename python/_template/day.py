@@ -29,7 +29,7 @@ def transform_input(lines: list) -> Any:
 def part1(lines: list):
     answer = 0
 
-    print(f"Part 2: {answer}")
+    print(f"Part 1: {answer}")
 
 
 def part2(lines: list):
