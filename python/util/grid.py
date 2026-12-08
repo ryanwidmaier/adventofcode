@@ -1,3 +1,4 @@
+import cmath
 import math
 from queue import PriorityQueue
 from typing import Any, Generator
@@ -122,6 +123,12 @@ class Coord:
         max_x = max(c.x for c in coords)
 
         return Coord(min_x, min_y), Coord(max_x, max_y)
+
+    def angle(self, c2: Coord) -> float:
+        return math.acos(
+            self.x * c2.x + self.y * c2.y + self.z * c2.z
+            / (self.cartesian() * c2.cartesian())
+        )
 
 
 class CoordMat:
@@ -440,7 +447,7 @@ def grid_walk(grid: list[list[Any]]) -> Generator[tuple[Coord, Any], None, None]
             yield Coord(x, y), d
 
 
-def print_dict_grid(grid, y_up=False):
+def print_dict_grid(grid: dict[Coord, Any], y_up=False):
     if len(grid) == 0:
         print()
         return
