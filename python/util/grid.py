@@ -87,6 +87,13 @@ class Coord:
         ret.z /= other
         return ret
 
+    def __floordiv__(self, other):
+        ret = self.copy()
+        ret.x //= other
+        ret.y //= other
+        ret.z //= other
+        return ret
+
     def __eq__(self, other):
         return self.x == other.x and self.y == other.y and self.z == other.z
 

@@ -6,8 +6,10 @@ authors = ["Ryan Widmaier <ryan.widmaier@gmail.com>"]
 package-mode = false
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = ">=3.12"
 pyparsing = "^3.2.0"
+pillow = "^13.0.0"
+numpy = "^2.5.5"
 
 
 [build-system]
